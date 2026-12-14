@@ -3,7 +3,7 @@ import "./MonsterLink.css"
 import React from "react";
 
 import { Link, type HeadFC, type PageProps } from "gatsby"
-import styled from "styled-components"
+
 
 
 // import { Link } from "react-router-dom";

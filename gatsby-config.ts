@@ -1,14 +1,12 @@
-import type { GatsbyConfig } from "gatsby";
+import type { GatsbyConfig } from "gatsby"
 
 const config: GatsbyConfig = {
   siteMetadata: {
     title: `AD&D 2nd Edition Complete Monstrous Compendium`,
     description: `Complete browsable, searchable appendix of EVERY monster, sourcebook, manual, and campaign setting in Advanced Dungeons & Dragons 2nd Edition.`,
-    author: `Nick Decheine`,
+    author: `decheine`,
     siteUrl: `https://www.completecompendium.com`
   },
-
-  
   // More easily incorporate content into your pages through automatic TypeScript type generation and better GraphQL IntelliSense.
   // If you use VSCode you can also use the GraphQL plugin
   // Learn more at: https://gatsby.dev/graphql-typegen
@@ -19,7 +17,7 @@ const config: GatsbyConfig = {
     PARALLEL_SOURCING: false,
   },
   plugins: [
-    "gatsby-plugin-image", {
+      "gatsby-plugin-image", {
       resolve: "gatsby-plugin-sitemap",
       options: {
         output: "/sitemaps/",
@@ -75,7 +73,8 @@ const config: GatsbyConfig = {
         ],
       }
     }
-  ]
-};
+  
+  ],
+}
 
-export default config;
+export default config

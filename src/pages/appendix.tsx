@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 
 import MonsterLink from '../components/MonsterLink';
 import Layout from '../components/Layout';
-import styled from 'styled-components';
+// import styled from 'styled-components';
 import { HeadProps } from 'gatsby';
 import CSS from 'csstype';
 
@@ -19,14 +19,14 @@ type AllMonsterLinksProps = {
     titles_keys: Map<string, string>,
 }
 
-const MonsterLinksWrapper = styled.div`
-    align-items: center;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    margin-top: 1rem;
-`
+// const MonsterLinksWrapper = styled.div`
+//     align-items: center;
+//     display: flex;
+//     flex-direction: row;
+//     flex-wrap: wrap;
+//     justify-content: space-between;
+//     margin-top: 1rem;
+// `
 
 const MonsterLinksWrapperStyle: CSS.Properties = {
     alignItems: "center",

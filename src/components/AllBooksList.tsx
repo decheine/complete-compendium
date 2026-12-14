@@ -2,7 +2,7 @@ import React from 'react'
 import BookCard from './BookCard'
 import { BookList } from '~/src/components/BookList';
 import CSS from 'csstype';
-import BookListView from '../components/BookListView';
+import BookListView from './BookListView';
 
 
 
