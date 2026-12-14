@@ -26,7 +26,7 @@ quotemeta <- function(string) {
 Load TSR Data
 
 ```{r}
-alltsr_file <- "C:/Users/Nick/Development/complete-compendium/data/all_tsr.json"
+alltsr_file <- "./data/all_tsr.json"
 
 tsr_data <- rjson::fromJSON(paste(readLines(alltsr_file), collapse=""), simplify=TRUE)
 
@@ -65,7 +65,7 @@ tsr_df %>%
 Load the Monster JSON
 
 ```{r}
-json_file <- "C:/Users/Nick/Development/complete-compendium/src/data/ALL_MONSTERS.json"
+json_file <- "/src/data/ALL_MONSTERS.json"
 
 # json_data <- fromJSON(paste(readLines(json_file), collapse=""), simplifyDataFrame = TRUE)
 json_data <- rjson::fromJSON(paste(readLines(json_file), collapse=""), simplify=TRUE)
@@ -827,7 +827,7 @@ Books
 
 ```{r}
 
-books_json_file <- "C:/Users/Nick/Development/complete-compendium/data/all_tsr.json"
+books_json_file <- "./data/all_tsr.json"
 
 # json_data <- fromJSON(paste(readLines(json_file), collapse=""), simplifyDataFrame = TRUE)
 book_json_data <- rjson::fromJSON(paste(readLines(books_json_file), collapse=""), simplify=TRUE)

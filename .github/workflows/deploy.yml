@@ -6,7 +6,6 @@ on:
 
 env:
   GH_TOKEN: ${{ secrets.GH_PAGES }}
-  OTHER_VAR: ${{ vars.GH_VAR }} 
 
 jobs:
   build:
@@ -18,10 +17,9 @@ jobs:
           git config --global user.name "decheine"
         shell: pwsh
         env:
-          GIT_USER: ${{ vars.GITHUB_USER }}
+          GIT_USER: decheine
           GIT_EMAIL: "decheine@wisc.edu"
           GIT_PASS: ${{ secrets.GH_PAGES_PASS }}
-          OTHER_VAR: 
       - name: Checkout
         uses: actions/checkout@v3
       - name: Install dependencies

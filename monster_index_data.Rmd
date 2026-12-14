@@ -6,8 +6,10 @@ output: html_document
 ```{r}
 library(tidyverse)
 library(rjson)
+library(jsonlite)
 library(stringr)
 library(readODS)
+library(openxlsx)
 
 quotemeta <- function(string) {
   str_replace_all(string, "(\\W)", "\\\\\\1")
@@ -28,20 +30,16 @@ options(min.print = 20)
 Reading in Echohawk's monstrous index and TSR product list
 
 ```{r}
-options(max.print = 15)
+options(max.print = 1500)
 options(dplyr.print_max = 1e9)
-options(dplyr.tibble.print = 15)
-read_ods("Echohawk's Complete D&D Monster Index (2008-12-29).ods")
+options(dplyr.tibble.print = 1500)
 ```
 
 ```{r}
 products <- read_ods("Products_2008-12-30.ods")
 products
 
-```
-
-```{r}
-
+echohawk_monster_index <- read_ods("Echohawk's Complete D&D Monster Index (2008-12-29).ods")
 
 ```
 
@@ -78,46 +76,216 @@ adnd2_products %>% filter(`Product Code` %in% missing_codes$tsr)
 ```
 
 
+# Monster Spreadsheet Comparison and Aggregation
+
+## Aggregation
+
+### Products
+
+```{r}
+products <- read_ods("Products_2008-12-30.ods")
+products
+```
+
+
+### Echohawk's Complete D&D Monster Index
+
+```{r}
+echohawk_monster_index <- read_ods("Echohawk's Complete D&D Monster Index (2008-12-29).ods")
+echohawk_monster_index
+```
+
+```{r}
+echohawk_monster_index_adnd2 <- echohawk_monster_index %>% filter(Rules == "AD&D2")
+echohawk_monster_index_adnd2
+```
+
+
+### SBLaxman AD&D Monster List
+
+```{r}
+sblaxman_monster_index_adnd <- read.xlsx("SBLaxman's AD&D Monster List 2.1.xlsx", "AD&D")
+sblaxman_monster_index_adnd
+```
+
+```{r}
+# Filtering
+# sblaxman_monster_index_adnd$source_mod <- strcapture(pattern = "TSR ([0-9]{4,5})", sblaxman_monster_index_adnd["Source"]$Source, proto = list(source_mod = character()))
+sblaxman_monster_index_adnd <- read.xlsx("SBLaxman's AD&D Monster List 2.1.xlsx", "AD&D")
+sblaxman_monster_index_adnd <- cbind(sblaxman_monster_index_adnd, strcapture(pattern = "TSR ([0-9]{4,5})", sblaxman_monster_index_adnd["Source"]$Source, proto = list(source_mod = character())))
+
+sources <- sblaxman_monster_index_adnd["Source"]
+
+# sources[grepl("TSR [0-9]{4,5}", sources$Source)]
+# grepl("TSR [0-9]{4,5}", sources$Source)
+
+# sources %>% mutate(source_mod = )
+
+```
+
+```{r}
+# Clean source book codes
+sblaxman_sources_df <- strcapture(pattern = "TSR ([0-9]{4,5})|^(Polyhedron[0-9]+)|^(Dungeon[0-9]+)|^(Dragon[0-9]+)", sources$Source, proto = list(source_mod = character(), poly = character(), dungeon = character(), dragon = character()))
+sblaxman_sources_df[sblaxman_sources_df == ""] <- NA
+sblaxman_sources_df$source_new = sblaxman_sources_df$source_mod
+sblaxman_sources_df$source_new[!is.na(sblaxman_sources_df$poly)] = sblaxman_sources_df$poly[!is.na(sblaxman_sources_df$poly)]
+sblaxman_sources_df$source_new[!is.na(sblaxman_sources_df$dungeon)] = sblaxman_sources_df$dungeon[!is.na(sblaxman_sources_df$dungeon)]
+sblaxman_sources_df$source_new[!is.na(sblaxman_sources_df$dragon)] = sblaxman_sources_df$dragon[!is.na(sblaxman_sources_df$dragon)]
+sblaxman_sources_df <- sblaxman_sources_df[-which(names(sblaxman_sources_df) != "source_new")]
+sblaxman_sources_df 
+
+# Remove leading 0's
+sblaxman_sources_df$source_new <- str_replace(sblaxman_sources_df$source_new, "n0", "n")
+sblaxman_sources_df$source_new <- str_replace(sblaxman_sources_df$source_new, "n0", "n")
+
+sblaxman_monster_index_adnd$source_mod <- sblaxman_sources_df$source_new
+sblaxman_monster_index_adnd
+
+
+```
+
+
+
+```{r}
+sblaxman_monster_index_adnd2 <- sblaxman_monster_index_adnd %>% filter(Edition == "2e")
+sblaxman_monster_index_adnd
+sblaxman_monster_index_adnd2
+
+data.frame(sort(colnames(sblaxman_monster_index_adnd2)))
+
+```
+
+
+### Complete Compendium Monster Data
+
+#### Sources
+
+```{r}
+alltsr_file <- "./data/all_tsr.json"
+tsr_data <- rjson::fromJSON(paste(readLines(alltsr_file), collapse=""), simplify=TRUE)
+
+title_list <- lapply(tsr_data, `[`, deparse(quote(title)))
+author_list <- lapply(tsr_data, `[`, deparse(quote(author)))
+year_list <- lapply(tsr_data, `[`, deparse(quote(year)))
+setting_list <- lapply(tsr_data, `[`, deparse(quote(setting)))
+
+tsr_df <- data.frame(
+  key=names(tsr_data),
+  title=bind_rows(title_list),
+  year=bind_rows(year_list),
+  author=bind_rows(author_list),
+  setting=bind_rows(setting_list)
+)
+
+tsr_df %>% 
+  arrange(title)
+
+
+full_catalog_json <- jsonlite::fromJSON("src/data/Full_Catalog.json")
+monster_keys_publish_id_df <- full_catalog_json %>% select(monster_keys, publish_id) %>% unnest(cols=c(monster_keys))
+monster_keys_publish_id_df <- arrange(monster_keys_publish_id_df, monster_keys)
+monster_keys_publish_id_df
+```
+
+
+#### Monsters
+
+```{r}
+stats_df_json <- jsonlite::read_json("src/data/stats_df.json", simplifyVector = TRUE)
+stats_df_json
+
+
+
+
+```
 
 
 
 
 
+## Comparison
 
 
 
 
+```{r}
+# products
+
+
+sblaxman_monster_index_adnd
+monster_keys_publish_id_df
+```
+
+```{r}
+sblax_sources <- sblaxman_monster_index_adnd2 %>% select(Name, source_mod) %>% group_by(source_mod) %>% summarise(count = n_distinct(Name))
+sblax_sources
+
+
+all_source_names <- products %>% select(Source=`Source Title`, source_mod =`Product Code`)
+all_source_names
+
+sblax_tsr <- sblax_sources %>% 
+  left_join(sblaxman_monster_index_adnd2 %>% select(source_mod, Source ), by="source_mod") %>% 
+  select(source_mod, Source, count ) %>% 
+  distinct(.keep_all = TRUE) %>% 
+  left_join(all_source_names, by="source_mod")
+
+
+cc_tsr <- tsr_df %>% 
+  select(source_mod = key, title) %>% 
+  arrange(source_mod)
+
+sblax_tsr %>% arrange(source_mod)
+cc_tsr %>% arrange(source_mod)
+
+# sblax_tsr %>% 
+
+# monster_keys_publish_id_df %>% group_by(publish_id) %>% summarise(n_distinct(monster_keys))
+
+```
+
+
+
+```{r}
+sourcediff <-setdiff(sblax_tsr$source_mod, cc_tsr$source_mod)
+
+sourcediff
+
+sblax_tsr %>% filter(source_mod %in% setdiff(sblax_tsr$source_mod, cc_tsr$source_mod)) %>% arrange(source_mod)
+```
 
 
 
 
+```{r}
+# 
+all_json <- jsonlite::read_json("src/data/ALL_MONSTERS.json", simplifyVector = TRUE)
+
+all_json 
+
+```
+
+```{r}
+all_json_head <- all_json %>% head(100)
+
+```
 
 
+```{r}
 
+# all_json_head %>% subset(sapply(sources, \(x) any(c("2140") %in% x)))
+all_2140_json <- all_json %>% subset(sapply(sources, \(x) any(c("2140") %in% x)))
 
+# sapply(teams, \(x) any(v1 %in% x))
 
+```
 
+```{r}
+all_2140_json %>% mutate(images = monster_data$images) %>% select(monster_key, images) %>% 
+    mutate_if(is.list, simplify_all) %>%    # flatten each list element internally 
+    unnest() %>% 
+    filter(!str_detect(images, "tsr_sm.png")) %>% 
+    filter(!str_detect(images, "grf"))
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+all_2140_json$monster_key
+```

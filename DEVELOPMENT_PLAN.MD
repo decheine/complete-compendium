@@ -18,14 +18,19 @@ Pre-release priority items will likely focus on design and architecture.
   * [ ] "Redundancy Mode" toggle.
     * Toggle appendix displaying either only printed titles, 1:1 monster_key to title, or the current redundant list of all monster titles.   
 * [ ] Catalog design improvements and enhancements
+  * [ ]  Add "Previous", "Next", and "Random Book" to the catalog. 
   * [ ]  Make a list view. Could also have the entries for the books for each setting contain it's monsters and links to them. Modes will be "Gallery", "List". Might be another mode but having all of the monsters visible in all of the books would make the base catalog page very resource intensive. Obviously it would have to be enabled and is not default but still. 
     * Gallery - Current view, with largish book covers, title, author, year, monster count, and tsr id
     * List - List view, does not have book covers (or very small), includes title, author, year, monster count, tsr id, and maybe some of the other publishing data, setting, all in one line so the list view is very dense. 
+    * Scan the backs of all the books and use that text as a description for the books to go on the book page.
 * [ ] Solve the homebrew problem.
   * [ ] Create design for marking homebrew monsters and filtering them. 
   * The following sources are from old websites and included by the author of the lomion compenium: Book of Sacrifices, Book of Secrets, Book of Shadows, Book of Sorrows, Book of Souls, as well as Terrors from Above, The Lonesome Road, and "Shawn Mulder". The over 30 monsters contained from these sources are all fan-created, although very well written. I cannot in good conscience remove any of them because these monsters may be in current use by users of the compendium. 
 * [ ] Create processor to Generate a "raw" version that is standalone html with appendix and catalog, and maybe a few other pages. This would be the "offline" version. But more like a 'simplified' version. 
   * [ ] Going down this road could actually just lead it all back around to a raw html+css+js static site without the need for any framework. Because whatever raw solution that can generate itself is strictly better than using a framework. The one thing I really don't want to make is the filterable tables. But it could be a fun project to rebuild the whole website with raw HTML+css+js, but that means building *everything* by hand, including the generation, search tools, data table.
+* [ ] Translation infrastructure established
+  * [ ] Translation landing page with some 'starter' languages. Thinking Spanish, Italian, Portuguese, to start.
+  * [ ] Begin with a list of books that were officially printed in those languages. Doesn't need to be done, just needs to be set up so others could help if they wanted to. 
 * [ ] Social media account set up, with better donation method.
 * [ ] Changelog established. 
 * [ ] Improve contribution guidelines. 
