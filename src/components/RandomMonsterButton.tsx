@@ -97,12 +97,12 @@ const RandomMonsterButton = (props: { home: Boolean }) => {
     }
 
     return (
-        <div style={randomButtonStyle}>
-            <Link to={"/appendix/" + monster_key} style={{ textDecoration: "none" }}>
+        <Link to={"/appendix/" + monster_key} style={{ textDecoration: "none" }}>
+            <div style={randomButtonStyle}>
                 <div style={randomButtonStyleInner} onClick={getRandomMonster}>Random Monster</div>
                 {/* <div className="random-button" onClick={getRandomMonster}>Random Monster</div> */}
-            </Link>
-        </div>
+            </div>
+        </Link>
     );
 }
 
